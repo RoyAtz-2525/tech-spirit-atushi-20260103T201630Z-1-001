@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AI Matches Screen</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#FFCDB2", // Warm Orange
+              secondary: "#A2D2FF", // Pastel Blue
+              "text-primary": "#333333", // Charcoal
+              "text-secondary": "#6b7280", // Softer gray for secondary text
+              "background-light": "#FEFEFE", // Off-white
+              "background-dark": "#111921",
+              "card-light": "#FFFFFF",
+              "card-dark": "#1a2632",
+              "border-soft": "#BDE0FE", // Soft Gray
+            },
+            fontFamily: {
+              display: ["Lexend", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.75rem",
+              lg: "1rem",
+              xl: "1.5rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .progress-ring-circle {
+        transition: stroke-dashoffset 0.35s;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body class="font-display">
+    <div
+      class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden"
+    >
+      <div
+        class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10"
+      >
+        <a href="/dashboard.html"
+          ><span
+            class="material-symbols-outlined text-text-primary dark:text-white flex size-12 shrink-0 items-center justify-center text-3xl"
+            >arrow_back</span
+          ></a
+        >
+        <h1
+          class="text-text-primary dark:text-white text-xl font-bold leading-tight tracking-[-0.015em] flex-1 text-center"
+        >
+          Your AI Matches
+        </h1>
+        <div class="size-12 shrink-0"></div>
+      </div>
+      <main class="flex-1 px-4 py-4 space-y-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2
+              class="text-text-primary dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]"
+            >
+              Filter by
+            </h2>
+            <button
+              class="flex items-center gap-1 text-primary text-sm font-medium"
+            >
+              <span class="material-symbols-outlined text-xl">tune</span>
+              <span>All Filters</span>
+            </button>
+          </div>
+          <div class="flex space-x-3 overflow-x-auto pb-2 -mx-4 px-4">
+            <button
+              class="flex-none cursor-pointer items-center justify-center rounded-full h-10 px-4 bg-secondary/30 text-text-primary dark:text-white text-sm font-medium"
+            >
+              Skill Category
+            </button>
+            <button
+              class="flex-none cursor-pointer items-center justify-center rounded-full h-10 px-4 bg-card-light dark:bg-card-dark border border-secondary/50 dark:border-white/20 text-text-secondary dark:text-white/80 text-sm font-medium"
+            >
+              Experience Level
+            </button>
+            <button
+              class="flex-none cursor-pointer items-center justify-center rounded-full h-10 px-4 bg-card-light dark:bg-card-dark border border-secondary/50 dark:border-white/20 text-text-secondary dark:text-white/80 text-sm font-medium"
+            >
+              Time Commitment
+            </button>
+            <button
+              class="flex-none cursor-pointer items-center justify-center rounded-full h-10 px-4 bg-card-light dark:bg-card-dark border border-secondary/50 dark:border-white/20 text-text-secondary dark:text-white/80 text-sm font-medium"
+            >
+              Rating
+            </button>
+          </div>
+        </div>
+        <h2
+          class="text-text-primary dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-0 pb-0 pt-2"
+        >
+          Top Recommendation
+        </h2>
+        <div
+          class="flex flex-col items-stretch justify-start rounded-xl shadow-lg shadow-secondary/20 bg-card-light dark:bg-card-dark p-6 @container"
+        >
+          <div
+            class="flex flex-col sm:flex-row items-center justify-between gap-6"
+          >
+            <div
+              class="flex flex-col items-center sm:items-start text-center sm:text-left gap-4 flex-1"
+            >
+              <div class="flex -space-x-4">
+                <img
+                  class="inline-block size-20 rounded-full ring-4 ring-white"
+                  data-alt="Photo of a young woman smiling."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDL_c47VW6lea5a6AKAZECAHXJVxENx_1iWgCRu0dyvA95cT_-R89fZSacMAUu-eCNuhE6W9WBxzf2aj9xgSJ33IzUexgwawWl83AqhvUdxYULtC_PhhGv6s_RKRWA4rA1K78oFdsafBvj-vNaNDWa9Hf08-3t1NSkivZ1N0gVs7vymo_BkFiZYSBm6qp-UZfKSvGDqOEFvS7LUuzX7DGSO1ZGMSGe3D7CKg9s93QsfkzXF5ZpEoDrvIf0H7_hMvXiJCAMlr33NXdo"
+                />
+                <img
+                  class="inline-block size-20 rounded-full ring-4 ring-white"
+                  data-alt="Photo of an older man with a beard smiling."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuADN-WgvVaIlx1h-jgsl9CkehRnK3iTBfY5AMGgtgY8GwwLcghuAkrXjMTzeO0YqDdEYFLXv9gQk8uhb-crxvuxta6O8IfsnwI1G8QjR3MDPGC0s5I1GLEJMYOfYgEL9ZSyv6THSCHAc2ASLrnwMlev0XILNZr6SUGYzF_E3gW_2kbpHVpvw6enoY7rHkAEGhEi3VvxXcUVsWO0uGfDql5aEqzs5ye5F3_IOWD2w-H_PYYEtYC0n2fHS_fkkA-WzUo0xmqwfckdm3I"
+                />
+              </div>
+              <div class="flex flex-col">
+                <p
+                  class="text-text-primary dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]"
+                >
+                  Eleanor (22) &amp; Leo (68)
+                </p>
+                <div
+                  class="flex items-center justify-center sm:justify-start gap-2 mt-2"
+                >
+                  <span
+                    class="inline-flex items-center rounded-full bg-secondary/30 px-3 py-1 text-sm font-medium text-text-primary/80 dark:text-white/80"
+                    >Social Media</span
+                  >
+                  <span
+                    class="inline-flex items-center rounded-full bg-secondary/30 px-3 py-1 text-sm font-medium text-text-primary/80 dark:text-white/80"
+                    >Gardening</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="relative flex items-center justify-center size-32 shrink-0"
+            >
+              <svg class="size-full" viewBox="0 0 100 100">
+                <circle
+                  class="text-secondary/20"
+                  cx="50"
+                  cy="50"
+                  fill="transparent"
+                  r="45"
+                  stroke="currentColor"
+                  stroke-width="10"
+                ></circle>
+                <circle
+                  class="progress-ring-circle text-primary"
+                  cx="50"
+                  cy="50"
+                  fill="transparent"
+                  r="45"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="10"
+                  style="
+                    stroke-dasharray: 282.6;
+                    stroke-dashoffset: calc(282.6 - (282.6 * 85) / 100);
+                  "
+                ></circle>
+              </svg>
+              <span
+                class="absolute text-2xl font-bold text-text-primary dark:text-white"
+                >85%</span
+              >
+            </div>
+          </div>
+          <p
+            class="text-text-secondary dark:text-white/70 text-base font-normal leading-normal mt-6 text-center sm:text-left"
+          >
+            You both share a passion for storytelling and creative arts.
+          </p>
+          <div
+            class="flex flex-col sm:flex-row items-center gap-3 justify-between mt-6"
+          >
+            <button
+              class="flex min-w-[84px] w-full sm:w-auto max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-6 flex-1 bg-transparent text-text-primary dark:text-white/90 text-base font-bold leading-normal tracking-[0.015em] border-2 border-border-soft dark:border-white/20"
+            >
+              <span class="truncate">Skip</span>
+            </button>
+            <button
+              class="flex min-w-[84px] w-full sm:w-auto max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-6 flex-1 bg-primary text-text-primary text-base font-bold leading-normal"
+            >
+              <a href="/chatsession.html"
+                ><span class="truncate">View Profile</span></a
+              >
+            </button>
+          </div>
+        </div>
+        <h3
+          class="text-text-primary dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-0 pb-2 pt-4"
+        >
+          More people you might like
+        </h3>
+        <div class="grid grid-cols-2 gap-4">
+          <div
+            class="flex flex-col rounded-xl shadow-lg shadow-secondary/20 bg-card-light dark:bg-card-dark p-4"
+          >
+            <div class="relative">
+              <img
+                class="size-16 rounded-full object-cover"
+                data-alt="Profile picture of a woman named Chloe."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlUN4TBsl-5VmXHnTvTgU3k2CeZWZfezFxR-rLQ_7WXSZrj3js0pPWl9DfkrXHWxqE6mu4RjXnMD8iv5E_Lta-Smm3w4Ls9MCktNqDf7wBAhWWGUPvAFnCjMS4GuKrUVn0ewkdXRvIhrPRU8ybua68HJ3oSzEpqZwscn2qgEvawcAl92NmH4IEFvv3oWKAXTbymqS0vHFWA0c1WV5SQHQlwisX2l35Ir6hom0Z86JdYGgklqBf_U28ip-EevAIefzYAmLSeNSySqc"
+              />
+              <div
+                class="absolute -bottom-1 -right-1 flex items-center justify-center size-8 rounded-full bg-primary/80 border-2 border-card-light dark:border-card-dark"
+              >
+                <span class="text-sm font-bold text-text-primary">78%</span>
+              </div>
+            </div>
+            <p
+              class="text-text-primary dark:text-white text-base font-bold leading-tight tracking-[-0.015em] mt-3"
+            >
+              Chloe, 25
+            </p>
+            <div class="mt-1">
+              <span
+                class="inline-flex items-center rounded-full bg-secondary/30 px-2.5 py-0.5 text-xs font-medium text-text-primary/80 dark:text-white/80"
+                >Digital Art</span
+              >
+            </div>
+          </div>
+          <div
+            class="flex flex-col rounded-xl shadow-lg shadow-secondary/20 bg-card-light dark:bg-card-dark p-4"
+          >
+            <div class="relative">
+              <img
+                class="size-16 rounded-full object-cover"
+                data-alt="Profile picture of a man named Ben."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVLCTpXhjag9Fe3B9fNYbRvVOdmSe7P-mKjH9mLtsMomSWqQNj5HaA4sDeoBPWOkKbitA_l1Q8AZUfckqCiXET41uy5ZQMVVSXqE2G-DiLDeYZQeAuujSf0rFwN-bvfr271SdFvss9uYBSzho_SbVXnj7xxKmYCjceCVbyNiPhnP6kCYzZxyY7eKQEUZIwVLwJ79a6FdFO-EbGEg9GtjOEkZuBbEW8IbwKNnWsrohLATghZU5Hshji1jTJOMLC5GdMwcBlSKEHD1g"
+              />
+              <div
+                class="absolute -bottom-1 -right-1 flex items-center justify-center size-8 rounded-full bg-primary/80 border-2 border-card-light dark:border-card-dark"
+              >
+                <span class="text-sm font-bold text-text-primary">75%</span>
+              </div>
+            </div>
+            <p
+              class="text-text-primary dark:text-white text-base font-bold leading-tight tracking-[-0.015em] mt-3"
+            >
+              Ben, 72
+            </p>
+            <div class="mt-1">
+              <span
+                class="inline-flex items-center rounded-full bg-secondary/30 px-2.5 py-0.5 text-xs font-medium text-text-primary/80 dark:text-white/80"
+                >Woodworking</span
+              >
+            </div>
+          </div>
+          <div
+            class="flex flex-col rounded-xl shadow-lg shadow-secondary/20 bg-card-light dark:bg-card-dark p-4"
+          >
+            <div class="relative">
+              <img
+                class="size-16 rounded-full object-cover"
+                data-alt="Profile picture of a woman named Sara."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD69o0H2eRlgWJP9y6uNABNRHe59dKqu3yduOXwDsWCjHJbaD0jY3S2SPlzbA9fNxB122JoZ_vqjqdOqT9fLaLSWf1LnOVl2c7mlhXrkIEDNOFSWg6u2mM6_gGEJuPXKf8BH8vg1X2I_u_OfUnCJRl3YurVnQSw_F-gCqpH4jFTsbz3xn_lhYh3tPAg6u8GFwhLPQPzGZSuf6TPe5o5bUFZv_cY3g8cIAzV6Af295svnga0pFEZSfx_BzEnWYcDrq4aqXh6lGbxnk4"
+              />
+              <div
+                class="absolute -bottom-1 -right-1 flex items-center justify-center size-8 rounded-full bg-primary/80 border-2 border-card-light dark:border-card-dark"
+              >
+                <span class="text-sm font-bold text-text-primary">71%</span>
+              </div>
+            </div>
+            <p
+              class="text-text-primary dark:text-white text-base font-bold leading-tight tracking-[-0.015em] mt-3"
+            >
+              Sara, 19
+            </p>
+            <div class="mt-1">
+              <span
+                class="inline-flex items-center rounded-full bg-secondary/30 px-2.5 py-0.5 text-xs font-medium text-text-primary/80 dark:text-white/80"
+                >Knitting</span
+              >
+            </div>
+          </div>
+          <div
+            class="flex flex-col rounded-xl shadow-lg shadow-secondary/20 bg-card-light dark:bg-card-dark p-4"
+          >
+            <div class="relative">
+              <img
+                class="size-16 rounded-full object-cover"
+                data-alt="Profile picture of a man named Mark."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYBX92_YXzkX21uQGLeDALfdS29kG8T4V9k3Q1AsVK8R1-zuiOqtCTIDzOV90Z2gVBpp0n43v5zWMXiK_Mi2pcX3qmPljPnGLd9EwVmiklGB-trxosawNXDlVt88DGz3_F_5lMjyAEME0DUIveqK4rim_GtLpnTtNOKvoL8R2xOgJGyUVd0Y5OZXQ7lrcuWlTKAVGBV4dMfHq51qcO1AIJjQf9d_xbNwmXNX9F2-mtIe3NtNcMZKG2nPp0UuEG62yDvGZeltxQojI"
+              />
+              <div
+                class="absolute -bottom-1 -right-1 flex items-center justify-center size-8 rounded-full bg-primary/80 border-2 border-card-light dark:border-card-dark"
+              >
+                <span class="text-sm font-bold text-text-primary">68%</span>
+              </div>
+            </div>
+            <p
+              class="text-text-primary dark:text-white text-base font-bold leading-tight tracking-[-0.015em] mt-3"
+            >
+              Mark, 65
+            </p>
+            <div class="mt-1">
+              <span
+                class="inline-flex items-center rounded-full bg-secondary/30 px-2.5 py-0.5 text-xs font-medium text-text-primary/80 dark:text-white/80"
+                >Photography</span
+              >
+            </div>
+          </div>
+        </div>
+      </main>
+      <div
+        class="sticky bottom-0 z-10 bg-card-light/80 dark:bg-card-dark/80 backdrop-blur-sm border-t border-border-soft dark:border-white/10"
+      >
+        <div class="flex justify-around p-2">
+          <a
+            class="flex flex-col items-center justify-center p-2 rounded-lg w-1/4 text-text-secondary dark:text-white/60"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-3xl">home</span>
+            <span class="text-xs font-medium">Home</span>
+          </a>
+          <a
+            class="flex flex-col items-center justify-center p-2 rounded-lg w-1/4 text-text-primary dark:text-white bg-secondary/30"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-3xl">hub</span>
+            <span class="text-xs font-bold">Matches</span>
+          </a>
+          <a
+            class="flex flex-col items-center justify-center p-2 rounded-lg w-1/4 text-text-secondary dark:text-white/60"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-3xl">chat_bubble</span>
+            <span class="text-xs font-medium">Messages</span>
+          </a>
+          <a
+            class="flex flex-col items-center justify-center p-2 rounded-lg w-1/4 text-text-secondary dark:text-white/60"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-3xl">person</span>
+            <span class="text-xs font-medium">Profile</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

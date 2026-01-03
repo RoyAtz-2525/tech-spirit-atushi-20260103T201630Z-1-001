@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Learner Profile Setup</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#308ce8",
+              "background-light": "#f6f7f8",
+              "background-dark": "#111921",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "Noto Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200">
+<div class="relative flex min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10 border-b border-slate-200 dark:border-slate-800">
+<button class="text-slate-800 dark:text-slate-200 flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-slate-200/60 dark:hover:bg-slate-800/60 transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h1 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Create Your Profile</h1>
+<div class="size-10 shrink-0"></div>
+</header>
+<!-- Progress Indicator -->
+<div class="px-4 py-3">
+<div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-700">
+<div class="h-2 rounded-full bg-primary" style="width: 100%;"></div>
+</div>
+<div class="flex w-full flex-row items-center justify-center gap-3 py-4">
+<div class="h-2 w-2 rounded-full bg-primary/50"></div>
+<div class="h-2 w-2 rounded-full bg-primary/50"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+</div>
+</div>
+<main class="flex-1 px-4">
+<!-- Profile Picture Section -->
+<section class="flex p-4 @container">
+<div class="flex w-full flex-col gap-4 items-center">
+<div class="flex gap-4 flex-col items-center">
+<div class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-32 w-32 border-4 border-white dark:border-slate-800 shadow-sm" data-alt="Abstract gradient placeholder for profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC0gOZ2Ta16SzoJWrJPi3ounpW0ASOzAEY3d3pL23-lvquGtXtSjmY-Ud2wZTBZSf0Pj3vhosesr9inmfD03YMSQ9JNLkEi6UMqhYXkvfsR0zx3YhPI8cKltjClDgch7Izos8jk9Hq1kOdEa2GQjm8G_6avW8M6S-88rDwtnCYazsK8D9DODNG_JCjPIg8xwhHnU0r7A4Ozn1fB-X3HqCHBD9BEqFHBNCoq1BLUUFTSzlIqhOkVNMZbOzeEZxrA_AFxpb7nqRcMWmU");'></div>
+<button class="absolute bottom-1 right-1 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white shadow-md hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-lg">add_a_photo</span>
+</button>
+</div>
+<div class="flex flex-col items-center justify-center text-center">
+<p class="text-slate-900 dark:text-slate-100 text-[22px] font-bold leading-tight tracking-[-0.015em]">Upload a Photo</p>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal leading-normal">This helps your mentor get to know you!</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Form Section -->
+<div class="space-y-6 pb-24">
+<!-- Section 1: The Basics -->
+<section class="space-y-4">
+<h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 px-1">The Basics</h2>
+<div class="flex flex-col gap-4">
+<label class="flex flex-col flex-1">
+<p class="text-slate-700 dark:text-slate-300 text-base font-medium leading-normal pb-2 px-1">Full Name</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 h-14 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-[15px] text-base font-normal leading-normal" placeholder="e.g., Jane Doe" value=""/>
+</label>
+<label class="flex flex-col flex-1">
+<p class="text-slate-700 dark:text-slate-300 text-base font-medium leading-normal pb-2 px-1">Email Address</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 h-14 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-[15px] text-base font-normal leading-normal" placeholder="Enter your email address" type="email" value=""/>
+</label>
+<label class="flex flex-col flex-1">
+<p class="text-slate-700 dark:text-slate-300 text-base font-medium leading-normal pb-2 px-1">Phone Number</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 h-14 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-[15px] text-base font-normal leading-normal" placeholder="Enter your phone number" type="tel" value=""/>
+</label>
+</div>
+</section>
+<!-- Section 2: Your Learning Goals -->
+<section class="space-y-4">
+<h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 px-1">Your Learning Goals</h2>
+<div class="flex flex-col gap-4">
+<label class="flex flex-col flex-1">
+<p class="text-slate-700 dark:text-slate-300 text-base font-medium leading-normal pb-2 px-1">Learning Interests &amp; Desired Skills</p>
+<div class="flex items-center flex-wrap gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 p-3 min-h-[56px]">
+<span class="flex items-center gap-1.5 bg-primary/20 text-primary-800 dark:bg-primary/30 dark:text-primary-200 text-sm font-medium rounded-full px-3 py-1.5">Digital Art <button class="text-primary-800 dark:text-primary-200"><span class="material-symbols-outlined !text-base">close</span></button></span>
+<span class="flex items-center gap-1.5 bg-primary/20 text-primary-800 dark:bg-primary/30 dark:text-primary-200 text-sm font-medium rounded-full px-3 py-1.5">Coding Basics <button class="text-primary-800 dark:text-primary-200"><span class="material-symbols-outlined !text-base">close</span></button></span>
+<input class="form-input flex-1 bg-transparent border-0 focus:ring-0 p-1 min-w-[120px] placeholder:text-slate-400 dark:placeholder:text-slate-500" placeholder="Add a skill..."/>
+</div>
+</label>
+<label class="flex flex-col flex-1">
+<p class="text-slate-700 dark:text-slate-300 text-base font-medium leading-normal pb-2 px-1">Short Bio / About Me (Optional)</p>
+<textarea class="form-textarea flex w-full min-w-0 flex-1 resize-y overflow-hidden rounded-xl text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 h-32 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-[15px] text-base font-normal leading-normal" placeholder="What do you hope to achieve?"></textarea>
+</label>
+</div>
+</section>
+<!-- Section 3: Your Availability -->
+<section class="space-y-4">
+<h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 px-1">Your Availability</h2>
+<div class="flex flex-col gap-4">
+<div class="flex flex-col flex-1">
+<p class="text-slate-700 dark:text-slate-300 text-base font-medium leading-normal pb-2 px-1">Preferred Learning Times</p>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">Mornings</button>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-4 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 text-sm font-bold leading-normal tracking-[0.015em]">Afternoons</button>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-4 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 text-sm font-bold leading-normal tracking-[0.015em]">Evenings</button>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">Weekends</button>
+</div>
+</div>
+<label class="flex flex-col flex-1">
+<p class="text-slate-700 dark:text-slate-300 text-base font-medium leading-normal pb-2 px-1">Location (City/Region)</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 h-14 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-[15px] text-base font-normal leading-normal" placeholder="e.g., San Francisco, CA" value=""/>
+</label>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Action Bar -->
+<footer class="fixed bottom-0 left-0 right-0 p-4 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm border-t border-slate-200 dark:border-slate-800">
+<button class="flex w-full min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-4 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="truncate">Complete Profile</span>
+</button>
+</footer>
+</div>
+</body></html>
